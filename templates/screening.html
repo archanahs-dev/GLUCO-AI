@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>New Screening - Glauco-AI</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #eef6ff;
+        }
+
+        .header {
+            background: #155a9c;
+            color: white;
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h2 {
+            margin: 0;
+        }
+
+        .back {
+            color: white;
+            text-decoration: none;
+            margin-right: 20px;
+        }
+
+        .logout {
+            background: white;
+            color: #155a9c;
+            padding: 9px 18px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+            margin: 35px auto;
+        }
+
+        .box {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.12);
+            text-align: center;
+        }
+
+        h1 {
+            color: #155a9c;
+        }
+
+        .upload-area {
+            border: 2px dashed #1976d2;
+            padding: 35px;
+            margin: 25px 0;
+            border-radius: 10px;
+        }
+
+        input[type="file"] {
+            margin: 15px;
+        }
+
+        button {
+            background: #1976d2;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #155a9c;
+        }
+
+        .error {
+            color: red;
+            margin: 15px;
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 25px;
+            background: #f1f7ff;
+            border-radius: 10px;
+        }
+
+        .result img {
+            max-width: 350px;
+            max-height: 350px;
+            border-radius: 10px;
+            margin: 15px;
+        }
+
+        .prediction {
+            font-size: 24px;
+            font-weight: bold;
+            color: #155a9c;
+            margin-top: 10px;
+        }
+
+        .confidence {
+            font-size: 18px;
+        }
+
+        .button {
+            display: inline-block;
+            background: #1976d2;
+            color: white;
+            padding: 10px 18px;
+            margin: 8px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .button:hover {
+            background: #155a9c;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <h2>GLAUCO-AI</h2>
+
+        <div>
+
+            <a class="back" href="/dashboard">
+                Dashboard
+            </a>
+
+            <a class="logout" href="/logout">
+                Logout
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- MAIN CONTENT -->
+
+    <div class="container">
+
+        <div class="box">
+
+
+            <h1>New Glaucoma Screening</h1>
+
+            <p>
+                Upload a retinal fundus image for AI-based screening.
+            </p>
+
+
+            <!-- ERROR MESSAGE -->
+
+            {% if error %}
+
+                <p class="error">
+                    {{ error }}
+                </p>
+
+            {% endif %}
+
+
+            <!-- UPLOAD SECTION -->
+
+            {% if not result %}
+
+            <form method="POST" enctype="multipart/form-data">
+
+                <div class="upload-area">
+
+                    <h3>
+                        Upload Retinal Fundus Image
+                    </h3>
+
+                    <input
+                        type="file"
+                        name="image"
+                        accept="image/*"
+                        required
+                    >
+
+                    <br>
+                    <br>
+
+                    <button type="submit">
+                        Analyze Image
+                    </button>
+
+                </div>
+
+            </form>
+
+            {% endif %}
+
+
+            <!-- RESULT SECTION -->
+
+            {% if result %}
+
+            <div class="result">
+
+                <h2>
+                    Analysis Result
+                </h2>
+
+
+                <!-- Uploaded Image -->
+
+                {% if image_path %}
+
+                    <img
+                        src="{{ image_path }}"
+                        alt="Retinal Fundus Image"
+                    >
+
+                {% endif %}
+
+
+                <!-- Prediction -->
+
+                <div class="prediction">
+
+                    {{ result }}
+
+                </div>
+
+
+                <!-- Confidence -->
+
+                <p class="confidence">
+
+                    Model Confidence:
+
+                    <strong>
+
+                        {{ "%.2f"|format(confidence) }}%
+
+                    </strong>
+
+                </p>
+
+
+                <p>
+                    Your prediction has been saved to your
+                    screening history.
+                </p>
+
+
+                <!-- BUTTONS -->
+
+                <br>
+
+
+                <!-- Download PDF Report -->
+
+                <a
+                    href="/download_report/{{ prediction_id }}"
+                    class="button"
+                >
+                    Download Report
+                </a>
+
+
+                <!-- Dashboard -->
+
+                <a
+                    href="/dashboard"
+                    class="button"
+                >
+                    Back to Dashboard
+                </a>
+
+
+                <!-- New Screening -->
+
+                <a
+                    href="/screening"
+                    class="button"
+                >
+                    New Screening
+                </a>
+
+
+            </div>
+
+            {% endif %}
+
+
+        </div>
+
+    </div>
+
+
+</body>
+
+</html>

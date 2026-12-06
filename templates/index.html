@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Glaucoma Detection</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #e8f4ff, #f5f9ff);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+        }
+
+        .container {
+            width: 850px;
+            max-width: 95%;
+            background: white;
+            padding: 45px;
+            border-radius: 20px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
+            text-align: center;
+        }
+
+        h1 {
+            color: #123b5d;
+            margin-bottom: 10px;
+            font-size: 38px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            font-size: 18px;
+            margin-bottom: 35px;
+        }
+
+        .upload-box {
+            border: 2px dashed #3b82f6;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 25px;
+            background: #f8fbff;
+        }
+
+        input[type="file"] {
+            margin: 15px;
+            font-size: 15px;
+        }
+
+        button {
+            background: #1976d2;
+            color: white;
+            border: none;
+            padding: 14px 35px;
+            border-radius: 10px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #125ca8;
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 15px;
+            background: #f1f7ff;
+        }
+
+        .result h2 {
+            color: #123b5d;
+        }
+
+        .result p {
+            font-size: 18px;
+            color: #334155;
+        }
+
+        .prediction {
+            font-size: 28px;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .confidence {
+            font-size: 19px;
+        }
+
+        .image-preview {
+            max-width: 350px;
+            max-height: 300px;
+            border-radius: 12px;
+            margin: 20px auto;
+            display: block;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .disclaimer {
+            margin-top: 30px;
+            font-size: 13px;
+            color: #64748b;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Glaucoma Detection</h1>
+
+    <p class="subtitle">
+        Early Detection of Glaucoma Using Retinal Fundus Images
+    </p>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <div class="upload-box">
+
+            <h3>Upload Retinal Fundus Image</h3>
+
+            <input
+                type="file"
+                name="image"
+                accept="image/*"
+                required
+            >
+
+            <br><br>
+
+            <button type="submit">
+                Analyze Image
+            </button>
+
+        </div>
+
+    </form>
+
+
+    {% if result %}
+
+    <div class="result">
+
+        <h2>Analysis Result</h2>
+
+        {% if image_path %}
+        <img
+            src="{{ image_path }}"
+            class="image-preview"
+            alt="Uploaded retinal image"
+        >
+        {% endif %}
+
+        <div class="prediction">
+            {{ result }}
+        </div>
+
+        {% if confidence %}
+        <p class="confidence">
+            Confidence:
+            <strong>{{ "%.2f"|format(confidence) }}%</strong>
+        </p>
+        {% endif %}
+
+    </div>
+
+    {% endif %}
+
+
+    <p class="disclaimer">
+        This system is developed for academic and research purposes.
+        It is not a substitute for professional medical diagnosis.
+    </p>
+
+</div>
+</body>
+</html>
